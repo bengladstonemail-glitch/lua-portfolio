@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ben | Roblox Lua Scripting Portfolio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0f1117;color:#e8eaf0;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:24px}
+header{padding:48px 0 24px}h1{margin:0;font-size:2.2rem}.tag{color:#7aa2ff;margin-top:8px}
+.card{background:#181b25;border:1px solid #262a38;border-radius:14px;padding:20px;margin:18px 0}
+.card h2{margin:0 0 6px}.badge{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:99px;background:#26324f;color:#9bb8ff;margin-right:6px}
+.wip{background:#4a3a1a;color:#ffd27a}img{max-width:100%;border-radius:10px;margin-top:10px}
+ul{padding-left:20px}code{background:#0b0d13;padding:2px 6px;border-radius:6px}
+pre{background:#0b0d13;padding:14px;border-radius:10px;overflow:auto;font-size:.85rem}
+footer{color:#8a90a5;font-size:.85rem;padding:24px 0 48px}
+</style></head><body><div class="wrap">
+<header><h1>Ben | Roblox Lua Scripting</h1>
+<div class="tag">I build Roblox games with Lua: money systems, phone apps, vehicles, shops and more.</div></header>
+
+<div class="card"><h2>About</h2>
+<p>I script Roblox games in Lua and learn something new with every project. I build with AI help and test and fix as I go. Every project below says what works and what is still in progress.</p>
+<p><span class="badge">Lua / Luau</span><span class="badge">Roblox Studio</span><span class="badge">ProximityPrompts</span><span class="badge">RemoteEvents</span><span class="badge">DataStores</span><span class="badge">UI</span></p></div>
+
+<div class="card"><h2>City &amp; Investing Game</h2>
+<span class="badge">Playable</span>
+<p>A scripted city game where every player has a phone with apps.</p>
+<ul><li><b>Bank:</b> savings, loans and a loan timer</li><li><b>Stocks:</b> buy and sell NVDA, AAPL, AMZN, MSFT, BTC, ETH, with news events that move prices</li><li><b>Jobs:</b> taxi and delivery driving with passengers and packages</li><li>Maps, clock, daily rewards, friends list and music</li><li><b>MoneyGuard:</b> anti-cheat that protects player money</li></ul>
+<p>In progress: saving debt, jobs and the day between sessions.</p>
+<img src="city-game.png" alt="City and Investing Game thumbnail">
+<p><a style="color:#7aa2ff" href="https://www.youtube.com/watch?v=lHvdLwVXRPo">Watch the Investing Game video on YouTube</a></p><p><i>Video and screenshots only. No downloads.</i></p></div>
+
+<div class="card"><h2>Clip an Animal</h2>
+<span class="badge wip">In progress</span>
+<p>Idea by me and a friend. Film sleeping animals with a camera. Close up gives better quality but the animal can wake up and you lose the footage. A cloner turns footage into animals for your pen, and they earn money. Upgrades for the camera, treadmill and speed vehicle, and lots of zones.</p>
+<p>Version 1 is built and testing is next. Scripting highlights: building the whole map from code, a camera <code>Tool</code>, wake-up chance math, a cloner with <code>ProximityPrompt</code>, and a pen income loop.</p></div>
+
+<div class="card"><h2>Code sample: wake-up chance</h2>
+<pre>local wake = math.max(MIN_WAKE, tier.wake - WAKE_REDUCTION_PER_CAMERA * camLv)
+if rand:NextNumber() &lt; wake then
+    animal.asleep = false
+    notify(player, "The animal WOKE UP! Footage lost!")
+else
+    table.insert(footage[player], clip)
+end</pre></div>
+
+<div class="card"><h2>Next up</h2><ul><li>A VR game for Quest 2</li><li>More zones and animals for Clip an Animal</li><li>Saving player data with DataStores</li></ul></div>
+
+<footer>Built with AI help. Contact me for scripting work.</footer>
+</div></body></html>
