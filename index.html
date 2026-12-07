@@ -11,7 +11,7 @@ header{padding:48px 0 24px}h1{margin:0;font-size:2.2rem}.tag{color:#7aa2ff;margi
 ul{padding-left:20px}code{background:#0b0d13;padding:2px 6px;border-radius:6px}
 pre{background:#0b0d13;padding:14px;border-radius:10px;overflow:auto;font-size:.85rem}
 footer{color:#8a90a5;font-size:.85rem;padding:24px 0 48px}
-</style></head><body><div class="wrap">
+h3{margin:16px 0 4px;font-size:1rem;color:#9bb8ff}</style></head><body><div class="wrap">
 <header><h1>Ben | Roblox Lua Scripting</h1>
 <div class="tag">I build Roblox games with Lua: money systems, phone apps, vehicles, shops and more.</div></header>
 
@@ -21,16 +21,40 @@ footer{color:#8a90a5;font-size:.85rem;padding:24px 0 48px}
 
 <div class="card"><h2>City &amp; Investing Game</h2>
 <span class="badge">Playable</span>
-<p>A scripted city game where every player has a phone with apps.</p>
-<ul><li><b>Bank:</b> savings, loans and a loan timer</li><li><b>Stocks:</b> buy and sell NVDA, AAPL, AMZN, MSFT, BTC, ETH, with news events that move prices</li><li><b>Jobs:</b> taxi and delivery driving with passengers and packages</li><li>Maps, clock, daily rewards, friends list and music</li><li><b>MoneyGuard:</b> anti-cheat that protects player money</li></ul>
-<p>In progress: saving debt, jobs and the day between sessions.</p>
+<p>A city game where every player carries a phone and the phone is the whole game. Players tap app icons to manage money, find work and move around the city. All of it is scripted in Lua, with server scripts holding the real money and values and the phone screen built as UI.</p>
+<h3>What is inside</h3>
+<ul>
+<li><b>Bank:</b> savings, loans, debt and a loan timer, so borrowing has a real cost.</li>
+<li><b>Stocks:</b> buy and sell NVDA, AAPL, AMZN, MSFT, BTC and ETH. Prices move over time.</li>
+<li><b>News:</b> market events that push prices up or down, so players react like real investors.</li>
+<li><b>Jobs:</b> apply for Taxi Driver or Delivery Driver, or quit.</li>
+<li><b>Taxi:</b> pick a passenger and drive them to their stop.</li>
+<li><b>Delivery:</b> pick up packages and drop them off.</li>
+<li><b>Maps:</b> navigation that only shows inside the Maps app.</li>
+<li><b>Clock, daily rewards, friends list and music.</b></li>
+<li><b>MoneyGuard:</b> an anti-cheat script that watches player money and blocks fake gains. It skips admins.</li>
+</ul>
+<h3>What I practiced</h3>
+<p>Server and client scripts, RemoteEvents, leaderstats, DataStores for daily rewards, UI building, and keeping money safe on the server.</p>
+<h3>Still in progress</h3>
+<p>Saving debt, the loan timer, jobs and the in-game day between sessions. The game is playable but not fully tested yet.</p>
 <img src="city-game.png" alt="City and Investing Game thumbnail">
-<p><a style="color:#7aa2ff" href="https://www.youtube.com/watch?v=lHvdLwVXRPo">Watch the Investing Game video on YouTube</a></p><p><i>Video and screenshots only. No downloads.</i></p></div>
+<p><a style="color:#7aa2ff" href="https://www.youtube.com/watch?v=lHvdLwVXRPo">Watch the Investing Game video on YouTube</a></p>
+<p><i>Video and screenshots only. No downloads.</i></p></div>
 
 <div class="card"><h2>Clip an Animal</h2>
 <span class="badge wip">In progress</span>
-<p>Idea by me and a friend. Film sleeping animals with a camera. Close up gives better quality but the animal can wake up and you lose the footage. A cloner turns footage into animals for your pen, and they earn money. Upgrades for the camera, treadmill and speed vehicle, and lots of zones.</p>
-<p>Version 1 is built and testing is next. Scripting highlights: building the whole map from code, a camera <code>Tool</code>, wake-up chance math, a cloner with <code>ProximityPrompt</code>, and a pen income loop.</p></div>
+<p>A game idea from me and a friend. Animals sleep in zones along a hallway. You film them with a camera, and the footage turns into real animals that earn money in your pen.</p>
+<h3>How it plays</h3>
+<ul>
+<li><b>Risk and reward:</b> film from close up for better quality, but the animal can wake up and you lose the footage. Film from far away and it is safer but worth less.</li>
+<li><b>Cloner:</b> bring footage to the cloner machine to turn it into an animal.</li>
+<li><b>Pens and income:</b> cloned animals walk into your pen and pay money every few seconds.</li>
+<li><b>Upgrades:</b> a better camera (animals wake less), treadmills (pens earn more) and a speed vehicle.</li>
+<li><b>Zones:</b> new zones with rarer animals unlock as you earn.</li>
+</ul>
+<h3>Scripting highlights</h3>
+<p>The whole map is built from code. It uses a camera <code>Tool</code>, chance math for waking up, <code>ProximityPrompt</code> buttons for the cloner and shop, tweened animals and a money loop. Version 1 is written and testing is next.</p></div>
 
 <div class="card"><h2>Code sample: wake-up chance</h2>
 <pre>local wake = math.max(MIN_WAKE, tier.wake - WAKE_REDUCTION_PER_CAMERA * camLv)
